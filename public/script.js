@@ -123,3 +123,29 @@
  window.addEventListener('mouseup',function(){if(down){down=false;t.style.scrollSnapType=''}});
  window.addEventListener('mousemove',function(e){if(down&&window.innerWidth<1024){t.scrollLeft=sl-(e.pageX-sx)}});
 })();
+
+/* game plan call tooltip: hover or focus on desktop, tap on touch, Esc closes */
+(function(){if(window.__gpTip)return;window.__gpTip=1;
+ var tip=document.createElement('div');tip.id='gpTip';tip.setAttribute('role','tooltip');
+ tip.innerHTML='<h4>What’s a game plan call?</h4><p>A free 15-minute call where we game plan together:</p><ul><li>We get to know you: your goals, experience and history</li><li>We explain how everything works</li><li>We give you pricing quotes</li></ul><p><strong>If everything checks out,</strong> we invite you in for an in-person consultation with an in-depth assessment of your lifestyle, body fat composition, lean muscle mass and movement (to spot muscle imbalances). We’ll also review how we keep you accountable with our technology and certified professional trainers.</p>';
+ document.body.appendChild(tip);
+ var cur=null,mode='',t;
+ function place(b){var r=b.getBoundingClientRect(),rr=(b.closest('.cta-row')||b).getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+  var left=Math.min(Math.max(12,r.left+r.width/2-w/2),Math.max(12,vw-w-12)),top=rr.bottom+10;
+  if(top+h>vh-12&&rr.top-h-10>12)top=rr.top-h-10;tip.style.left=left+'px';tip.style.top=Math.max(12,top)+'px'}
+ function show(b,m){clearTimeout(t);if(cur&&cur!==b)cur.setAttribute('aria-expanded','false');cur=b;mode=m;tip.setAttribute('data-open','');b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','gpTip');place(b)}
+ function hide(){clearTimeout(t);if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}tip.removeAttribute('data-open');cur=null;mode=''}
+ function btn(e){return e.target.closest&&e.target.closest('.gp-q')}
+ document.addEventListener('pointerover',function(e){var b=btn(e);if(b&&e.pointerType==='mouse'&&mode!=='click')show(b,'hover')});
+ document.addEventListener('pointerout',function(e){var b=btn(e);if(b&&e.pointerType==='mouse'&&mode==='hover'){t=setTimeout(hide,160)}});
+ tip.addEventListener('pointerenter',function(){clearTimeout(t)});
+ tip.addEventListener('pointerleave',function(){if(mode==='hover')t=setTimeout(hide,160)});
+ document.addEventListener('focusin',function(e){var b=btn(e);if(b&&mode!=='click')show(b,'hover')});
+ document.addEventListener('focusout',function(e){if(btn(e)&&mode==='hover')hide()});
+ document.addEventListener('click',function(e){var b=btn(e);
+  if(b){e.preventDefault();if(cur===b&&mode==='click')hide();else show(b,'click');return}
+  if(cur&&!tip.contains(e.target))hide()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){var b=cur;hide();b.focus()}});
+ window.addEventListener('resize',function(){if(cur)place(cur)});
+ window.addEventListener('scroll',function(){if(cur)place(cur)},{passive:true});
+})();
