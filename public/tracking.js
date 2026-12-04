@@ -5,7 +5,7 @@
  * event names below as triggers. To change names or settings, define window.FF_TRACKING_CONFIG BEFORE this file loads.
  *
  * Four SEPARATE events:
- *   consultation_cta_click  any "Book a Consultation Call" button (data-booking-cta)         - NOT a conversion
+ *   consultation_cta_click  any "Book Your Game Plan Call" button (data-booking-cta)         - NOT a conversion
  *   booking_started         first interaction with the booking calendar (see note)             - NOT a conversion
  *   booking_completed       only on the booking-confirmation page, once per booking reference  - the conversion candidate
  *   phone_click             any tel: link (header / location / footer). The dialled number is
