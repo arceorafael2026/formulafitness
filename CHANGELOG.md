@@ -91,3 +91,11 @@ Hero deadlift/kettlebell coaching photo; row 1 dumbbell-curl photo (4:5); row 2 
 
 ## Preserved
 Shared modal, form URL and ID, one embed tag, GTM placeholders, `script.js`, footer address, map link, phone, email, social links, `noindex`, `robots.txt`, Sora.
+
+## 2026-12-05: Game Plan Call + Design 1 feedback
+- All 'Book a Consultation Call' / 'consultation call' wording is now 'Book Your Game Plan Call' / 'game plan call' (buttons, headings, FAQ, meta, structured-data FAQ, booking-confirmed page). Tracking event names, #book-consultation anchor id and the GHL calendar URL slug are unchanged on purpose.
+- New '?' help buttons beside the main booking buttons and the calendar heading; hover/focus (desktop) or tap (mobile) shows what a game plan call is. New 'What's a game plan call?' explainer above the calendar. FAQ answer rewritten to match.
+- FAQ and explainer wording follows Tony's notes; 'movement dysfunction' phrased as 'spot muscle imbalances' (needs sign-off).
+- Personal Training: hero is now fixed on 'Elite Certified Trainers' (no carousel, no pause button).
+- Here's What You Get: card 03 uses a clean posture illustration instead of the masked photo (AI-photo swap pending); card 04 uses the heavy barbell deadlift photo; card 06 back to the indoor incline-bench photo; card 01 now the kettlebell coaching photo; card 09 is the Satisfaction Guarantee or Your Money Back (guarantee also shown as a pill under the section heading).
+- Guarantee terms are not stated on the page; get Tony's exact terms/fine print before launch.
