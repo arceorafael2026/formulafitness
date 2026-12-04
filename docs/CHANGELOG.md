@@ -42,3 +42,11 @@
 
 ## 2026-11-23 (v10)
 - Before/after: replaced the single blurred before/after photo with the Real People. Real Results. 24-comparison slider (same as Personal Training / Semi-Private), inside What Members Say below the Google/Yelp cards. Same permission/face-blur status as those pages; confirm they suit an Active Aging page.
+
+## 2026-11-24 (v11)
+- Hero: replaced the InBody video with the coach/client barbell photo (responsive 640-1600 webp). Removed the video, captions, poster and play-button code.
+
+## 2026-12-05: Game Plan Call + Design 1 feedback
+- All 'Book a Consultation Call' / 'consultation call' wording is now 'Book Your Game Plan Call' / 'game plan call' (buttons, headings, FAQ, meta, structured-data FAQ, booking-confirmed page). Tracking event names, #book-consultation anchor id and the GHL calendar URL slug are unchanged on purpose.
+- New '?' help buttons beside the main booking buttons and the calendar heading; hover/focus (desktop) or tap (mobile) shows what a game plan call is. New 'What's a game plan call?' explainer above the calendar. FAQ answer rewritten to match.
+- FAQ and explainer wording follows Tony's notes; 'movement dysfunction' phrased as 'spot muscle imbalances' (needs sign-off).
