@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Permanently blur every face in the three Semi-Private results composites (both BEFORE and AFTER panels).
+"""Permanently blur every face in the three results composites (both BEFORE and AFTER panels).
 Usage: python3 tools/blur-faces.py <folder-with-unblurred-originals>
 The originals are NOT stored in this project (keep them private, never in public/).
 Only the elliptical face regions below are changed (strong Gaussian blur, feathered edge); everything else,
@@ -9,9 +9,9 @@ import os, sys, glob
 from PIL import Image, ImageDraw, ImageFilter
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=os.path.join(ROOT,"public","images")
 FACES={
- "client-result-04":[(293,238,64,92),(788,215,60,78)],   # supplied ac287212-image.jpg
- "client-result-05":[(295,246,60,72),(790,262,64,68)],   # supplied 8d46a509-image.jpg
- "client-result-06":[(290,298,64,80),(766,315,54,66)],   # supplied bfa4772a-image.png
+ "client-result-01":[(300,175,64,82),(785,163,66,84)],    # supplied 22389831
+ "client-result-02":[(310,226,70,108),(790,216,62,88)],   # supplied 7764d0a5
+ "client-result-03":[(268,150,62,76),(762,160,62,76)],    # supplied 76d5fb68
 }
 RADIUS=26; FEATHER=7
 def blur_regions(im,boxes):
@@ -29,7 +29,7 @@ def blur_regions(im,boxes):
 if __name__=="__main__":
     src=sys.argv[1]
     for name,boxes in FACES.items():
-        f=glob.glob(os.path.join(src,"semi-result-"+name[-2:]+"-master-*.png"))[0]
+        f=glob.glob(os.path.join(src,name+"*.png"))[0]
         im=Image.open(f).convert("RGB")
         blur_regions(im,boxes).save(os.path.join(OUT,name+".webp"),"WEBP",quality=88,method=6)
         print("blurred",name,len(boxes),"faces")

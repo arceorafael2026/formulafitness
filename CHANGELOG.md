@@ -1,84 +1,101 @@
-# Changelog: Semi-Private, Strength & Longevity design
-
-## GHL Website Number Pool (dev)
-- Added the two GoHighLevel number-pool scripts exactly as supplied in the guide (`number_pool.js` for pool WabWjpu7sYFXyYEdM1Lv, then `user_session.js`), once, immediately before `</head>`.
-- Visible number is now (714) 380-2562 with `tel:+17143802562` in the header, location section and footer (the old (562) 669-4030 is gone). The four pool numbers are not typed anywhere on the page; GHL swaps them in.
-- Not tested with a real call: call routing and GHL attribution (Settings > Phone Numbers > Number Pools). GTM, calendar and layouts unchanged.
+# Changelog
 
 ## Team section: six coaches in a 3 x 2 grid
 - Meet the Team now shows six coaches at once on desktop (3 across, 3 top and 3 bottom; 2 across on tablets) in this order: Tony, Christy, Dwayne, Chris, Jason, Michael. J.P. and Mikaela fit on page 2 of the slider (Previous / Next with a 1 / 2 counter). Phones keep the swipe carousel, now in the new order with all eight.
 - All images use `loading="eager"` (matches the change made on the live Personal Training page).
 
-## Round 11: members + map, phone, Elite banner framing
-- Added **What Members Say** (Google / Yelp links, new tab) and **Find Our Los Alamitos Studio** (address, phone, Get Directions, embedded map) before the footer. The preview's "Review counts shown as supplied for design review" note was left out.
-- Phone number (562) 669-4030 added to the header next to the booking button (all widths; fits at 320 px).
-- Elite Certified Trainers photo on desktop (1280 px and up): now shows the whole photo (`contain`, right-aligned, 62% width) with a lighter overlay, so heads and feet are no longer cut off. Tablet and phone framing unchanged.
-- Fix: after clicking Pause then Play, the hero slideshow now resumes (focus left on the Play button was holding it).
+## Round 10: hero auto-advance
+- Removed the three labelled slide buttons (Personal Training / Certified Trainers / Meet Tony) on all widths. The hero now starts on Personal Training and advances every 5 s: Personal Training -> Certified Trainers -> Meet Tony -> repeat. Headline, copy and photo switch together; copy, booking button and ratings are unchanged.
+- Added a small Pause/Play button (44 px target, aria-label and aria-pressed, live region polite only when paused). Autoplay also holds while the hero is hovered or has keyboard focus, and the tab is hidden. With `prefers-reduced-motion` the hero stays on slide 1 and shows Play.
+- Mobile photo box (under 900 px) is per slide, never stretched, capped at min(58svh, 440px): slide 1 3:2 cover (the 3:2 photo is shown whole), slide 2 3:2 contain (never cropped), slide 3 Tony 4:5 cover at 50% 18% (face and upper body). Desktop framing is as before (Tony 50% width, contain).
+- Other slide images are preloaded. `hero-portrait` class replaced by `hs0/hs1/hs2`.
+## Round 9: PT Booking preview applied
+- Base: the supplied PT Booking Preview (hero slider, 24-comparison results slider, booking calendar section, ratings, map, mobile header) applied over the current Personal Training source.
+- Restored from the current source: GTM-K28JZ7N (head script + noscript, once), favicon links, `form_embed.js` helper.
+- Results images: 24 comparisons added as `public/images/results/result-01..24.webp`, faces blurred in both panels. Old `client-result-*` and hero-ai images removed from `public/`.
+- Booking CTAs: six `a[href="#book-consultation"]` buttons with `data-booking-cta` (header, hero, coaching, closing, sticky, footer), label **Book a Consultation Call** (**Book now** on phones). Pricing modal / form ID removed from the page.
+- Fixes found in QA: 6 px header overflow at 320 px (new `max-width:340px` block in `style.css`); booking anchor landed 166 px low because `scroll-margin-top` stacked with `scroll-padding-top` (now `0`).
+- New `tools/blur-booking-results.py`.
+- Everything below this entry is history from earlier versions of this project (CTA wording then was "Enter Info to Get Prices"; it no longer applies to this build).
 
-## Round 10: reviews, 24 results, booking calendar, CTA (same as the Personal Training booking build)
-- Google and Yelp review links (4.9 / 38, 5.0 / 63; open in a new tab) now also on hero slide 1.
-- Order is now hero > Real People. Real Results. > Book Your Free 15-Minute Consultation Call (embedded GHL calendar) > rest of page. The old 3-result section and its button are replaced by the 24-comparison slider (4 visible, Previous / Next / Pause, 5 s autoplay, reduced motion respected, no CTA in the results section). Faces blurred in both panels; unblurred originals are not in this project.
-- All booking CTAs now read **Book a Consultation Call** (**Book now** on phones in the header) and go to the calendar (`data-booking-cta` = header, hero, coaching x2, closing, sticky, footer). "Enter Info to Get Prices" and the pricing-form modal are removed. Hero note, steps, FAQ answer and closing card reworded for a call.
-- `loading="lazy"` changed to `loading="eager"` on every image and the calendar iframe.
-- Removed `client-result-04/05/06` (the old Semi-Private results).
+## Round 8: CTA wording "Enter Info to Get Prices" (nothing else changed)
+- Every "Book a Consultation" button (header, hero, results, coaching sections, closing card, sticky mobile bar, mobile menu, modal heading, form iframe title) now reads **Enter Info to Get Prices**. Related sentences updated: meta description, hero note, step 01, two FAQ answers (beginners, what happens after I submit), the pricing FAQ, the closing paragraph and card ("We'll contact you to discuss pricing and your next steps"). Small-phone header button tightened so it stays on one line.
+- Unchanged: GHL form ID, URL, embed, fields, redirects, modal behaviour, images, GTM, favicons, coaches, results. Text inside the GHL form itself is not editable from this project.
 
-## Round 9: hero auto-advance (same as the Personal Training build)
-- Slide 1 is the existing Semi-Private hero (AI image, headline, copy, "Enter Info to Get Prices" button, note), unchanged. Slides 2 (Elite Certified Trainers) and 3 (Meet Tony Tran) are copied from the Personal Training build, with the Google/Yelp rating links.
-- No slide tab buttons. Auto-advances every 5 s (slide 1 -> 2 -> 3 -> repeat); headline, copy and photo switch together. Small Pause/Play button; holds on hover, keyboard focus and hidden tab; stays on slide 1 with Play under reduced motion.
-- The button stays the same element on every slide, so the pricing form still opens from it. The hero note shows on slide 1 only.
-- Mobile photo areas are per slide and capped to fit above the sticky bar; Tony framed on face and upper body. Slide 2 photo is hotlinked from formulafitness.co.
+## Round 7: AI hero integrated, results reselected (draft)
+**Changed files**
+- `public/index.html`: hero `<img>` replaced by a `<picture>` (portrait source under 700 px, landscape otherwise), new alt text; Amber and CJ team cards removed (eight coaches remain, same order, names, titles and photos).
+- `public/style.css`: hero framing only (portrait 4:5 card on phones, 16:9 card on tablets, landscape image anchored right at full height from 900 px, lighter left overlay). Nothing else.
+- New images: `public/images/hero-ai-landscape-640/960/1280/1672.webp`, `hero-ai-portrait-480/720/960/1024.webp`.
+- Replaced images: `public/images/client-result-01.webp`, `client-result-02.webp`, `client-result-03.webp` now show the approved selections (`22389831`, `7764d0a5`, `76d5fb68`), all six faces blurred inside the files (strong Gaussian blur in elliptical masks; everything else, including bodies, backgrounds and BEFORE/AFTER labels, untouched; 1080x1080, shown whole with `object-fit: contain`). These have no srcset or picture variants.
+- Deleted: `public/images/pt-coach-guided-deadlift-*.webp` (old hero), `trainer-amber.webp`, `trainer-cj.webp`.
+- Tools/docs: `tools/build-hero.py`, `tools/blur-faces.py`, `source-images/hero-ai/` (AI masters), `README.md`, `CHANGELOG.md`, `LAUNCH-CHECKLIST.md`. Removed from the project (kept private): all unblurred results originals and the old hero master.
+- **Unchanged:** section order, layout, colours, typography, copy, results heading/intro/disclaimer/button, all other photos, GHL form URL/ID/embed/modal and CTA wiring, one GTM-K28JZ7N loader, favicons, `script.js`, `noindex`. No tracking or conversion actions added; clicks and modal opens are not lead events.
 
-## Version 5: new results from the supplied pool, CTA wording
-- **Results replaced** from the eight supplied originals. None of the three is on the Personal Training page. Pool images matching the PT results were excluded by pixel comparison: `76d5fb68` (woman, side view) and `7764d0a5` (dark-haired man, front view). The three now on the page: `ac287212-image.jpg` (man, front view, same wall and pose, clear change) as `client-result-04`; `8d46a509-image.jpg` (woman, front view, same wall) as `client-result-05`; `bfa4772a-image.png` (= `05fbcf7b`, woman, front view, same wall) as `client-result-06`. Faces are blurred in both panels, locally, with bodies, labels and whole comparisons unchanged. Originals stay outside the project. No names, timelines, numbers or format claims; disclaimer kept.
-- **Name labels not mapped:** the labels you gave (Chase, Miguel, Yaska, Daniel, Monica, Adriane, Alisha, Daisy) cannot be tied to files with certainty, and are not used anywhere on the page or in file names.
-- **CTA wording:** every "Book a Consultation" button (header, hero, results, both coaching sections, closing card, sticky mobile bar, mobile menu, modal heading and iframe title) now reads **Enter Info to Get Prices**. Related sentences now say "We’ll contact you to discuss pricing and your next steps" (hero note, step 01, closing card); the meta description ends "Enter your info to get prices."; the FAQ answer says "Your form sends an enquiry." The GHL form ID, URL, embed, fields, redirects and modal behaviour are unchanged. The text inside the GHL form (its own heading or button) is not editable from this project.
-- **Personal Training page:** not changed.
-
-## Version 4: image pack, results blur, coaches (copy, colours, typography, GHL form and tracking unchanged)
-- **Hero:** replaced the slam-ball photo with the supplied illustrative AI-generated images (fictional adults): portrait on phones (under 700 px), landscape from 700 px, via `<picture>`, WebP (`semi-hero-landscape-640/960/1280/1672`, `semi-hero-portrait-480/720/960/1024`). Headline, copy, button and layout unchanged: stacked below 1280 px, text on the dark left space from 1280 px (the photo's left edge fades into the black). Alt text says it is illustrative and AI-generated; it is not presented as a client result.
-- **Build Strength. Keep Showing Up.:** now uses the supplied AI-enhanced version of the real kettlebell-swing photo (`semi-build-strength-480/720/960/1200.webp`). It is an enhanced derivative, not an untouched original. Inspected against the original: group, exercise, wall branding and the coach's shirt mark are intact.
-- **Your Goals. Your Plan. Small-Group Support.:** **kept the existing real knee-raise photo.** The supplied `semi-your-goals-enhanced.png` was held back because inspection found accidental changes versus the original: the left TV screen content was removed, the coach's shirt wordmark is garbled, and several facial expressions differ. It is stored in `docs/held-for-review/` (not deployed) with a comparison image. To use it anyway, swap the image in that section; see `docs/held-for-review/README.txt`.
-- **Results:** the previous `client-result-04` used the same person as a Personal Training result and has been replaced. New set, three people who are not on the Personal Training page: `a5732235` (04), `ab737aa5` (05), `e1d09de0` (06). **Faces are now permanently blurred in both panels of all three** (the earlier Semi-Private results were not blurred). Bodies, backgrounds, BEFORE/AFTER labels and the 1080x1080 whole composites are preserved (`object-fit: contain`). No names, timelines, numbers or format claims; disclaimer kept. Unblurred originals were removed from the project and ZIP (`tools/blur-faces.py` regenerates from a private folder).
-- **Coaches:** Amber and CJ removed (8 coaches: Tony, Jason, Chris, Christy, Michael, Dwayne, Mikaela, J.P.), including their image files. Carousel script is generic; ends flush on J.P.
-- **Removed images:** `semi-group-slam-ball-sq-*`, `semi-group-kettlebell-swing-sq-*`, `trainer-amber`, `trainer-cj`.
-- **Unchanged:** GTM-K28JZ7N (single install), favicons, GHL form ID/URL/embed/modal/CTAs, `noindex`, `script.js`.
-- **Files changed:** `public/index.html`, `public/style.css` (hero rules appended), new/removed files under `public/images/`, `tools/` (new `blur-faces.py`, `build-hero.py`, `build-coaching.py`), `source-images/`, docs.
-
-## Version 3: GTM and favicon (no design, copy, photo or flow changes)
-- **GTM:** the empty placeholder comments were replaced by Google's standard GTM-K28JZ7N script (first in `<head>`, after `<meta charset>`) and the standard `<noscript>` iframe immediately after `<body>`. One loader; no duplicates; no GA4/Ads/gtag tags or conversion actions added; no dataLayer events from buttons or the modal.
-- **Favicon:** added `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (and spare `icon-192.png`, `icon-512.png`), linked with `?v=20261031`. There were no earlier favicon references to remove.
-- **Files changed:** `public/index.html`; new `public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`; new `tools/build-favicons.py`; docs (`README.md`, `CHANGELOG.md`, `LAUNCH-CHECKLIST.md`, `CONTENT-NEEDED.md`).
-- **Not changed:** CSS, `script.js`, photos, results, copy, GHL form/ID/embed/modal, `noindex`, `robots.txt`, the personal-training project.
+## Round 5: GTM and favicon
+- **GTM:** replaced the empty placeholder comments with Google's standard GTM-K28JZ7N script (first in `<head>`, right after `<meta charset>`) and the standard `<noscript>` iframe immediately after `<body>`. One loader only; no duplicate GTM, gtag, Analytics or Ads loaders exist in the project.
+- **Favicon:** new `favicon.ico`, 16 and 32 px PNGs and a 180 px Apple touch icon from the logo mark (white mark on black), linked in `<head>` with `?v=20261030`. `/favicon.ico` now serves this icon, replacing whatever default a platform serves.
+- **Not changed:** design, copy, images, forms, GHL modal and consultation flow, `script.js`, `noindex`.
 
 
-## Version 2: crop, results and closing fixes
-- **Hero crop:** the coach (left) and client (right) were hidden by the overlay and cut by the frame. Below 1280 px the hero photo now sits below the text as a rounded card (4:3 phones, 16:10 tablets); from 1280 px it is narrower (55%), the text is clear of the photo edge and the fade is short. Photo not zoomed, stretched or flipped.
-- **Kettlebell section:** 4:3 frame, top-aligned (`crop-b`), so the foreground client's head, arms and kettlebell are visible at every width. The knee-raise photo also moved to 4:3 with its own position so heads and feet stay in frame.
-- **Results:** the three placeholders were replaced by three different individual BEFORE/AFTER composites (`client-result-04/05/06.webp`; none of the three used on the Personal Training page). Whole composites, `object-fit: contain`, neutral alt text, no names, timeframes, numbers or service attribution. Introduction, disclaimer and consultation button unchanged.
-- **Closing section:** the right-hand area now shows a bright, clear photo (coach with two clients at a barbell) instead of the dark pull-up photo (removed from the project), with a lighter overlay so the photo shows while the text and button stay readable; positioned separately for mobile and tablet so heads are not cut. The closing photo now loads immediately rather than lazily.
-- **Not changed:** all copy, design, GHL URL/ID/embed/modal, CTA wiring, `script.js`, `noindex`, other projects.
+## Round 4: client results added early, old testimonial removed
+- **New section `#results`** between the three benefit cards (`#program`) and "Your Goals. Your Plan. Your Coach." (`#features`): heading "Real People. Real Results.", the supplied supporting sentence, three before-and-after composites, the line "Individual results vary. Training history, consistency and other factors influence outcomes.", and a "Book a Consultation" button that opens the existing shared GHL modal (`data-open-form`).
+- **Images:** `client-result-01/02/03.webp` (1080x1080, from supplied files `05fbcf7b-image.png`, `22389831-image.png`, `76d5fb68-image.png`). Whole composite kept, with both panels and BEFORE/AFTER labels; `object-fit: contain`; no crop, stretch, reorder or retouching. Masters are in `source-images/results-masters/` (outside `public/`).
+- **No names, timeframes, numbers or training-format claims** are shown. Alt text is neutral.
+- **Layout:** three columns from 900 px; stacked cards below that (max 30rem wide on tablet). White cards on the existing light-blue tint, 20px radius, Sora.
+- **Removed:** the entire Christopher C. panel (quote, name, one-on-one/small-group note), its HTML comment, the `#reviews` section and the unused `.review-card` CSS. Normal section spacing closes the gap. Nothing replaces it.
+- **Not changed:** hero, copy, other images, nav anchors (all still resolve), coach carousel, FAQ, address, GHL form/ID/embed/modal/fallback, CTA wiring, sticky mobile button, `script.js`, GTM placeholders, `noindex`. Semi-Private and Personal Training projects untouched.
 
+## Round 3: clarity, credibility and enquiry journey (approved copy)
+- **Hero:** already matched the brief (headline, "One-on-One Coaching · Los Alamitos, CA" label, sentence, button); no change.
+- **Two coaching sections now distinct:** "Your Goals. Your Plan. Your Coach." explains personalization (new body; points Your Goals, Your Starting Point, Your Coach's Guidance). "Build Strength. Keep Moving Forward." explains progression and consistency (new body; points Technique Feedback, Progress Reviews, Appropriate Adjustments, Consistent Support). No benefit is repeated between them. The three benefit cards above are unchanged.
+- **Client proof:** unchanged (single Christopher C. review with its mixed-format context). No additional verified testimonial was in the attachments, so no proof panel was added; missing inputs are in `CONTENT-NEEDED.md`.
+- **Enquiry journey:** heading is now "YOUR NEXT STEP STARTS HERE" (same layout, id `#first-visit`, nav label "Your First Visit" unchanged); steps Send Your Enquiry, Talk Through Your Goals, Explore Your Training Options; added the line "Submitting the form is an enquiry, not a confirmed appointment." No duration, price, format, response time or free offer is stated.
+- **FAQ:** five questions and answers replaced as supplied (same styling). The address answer is a link to the confirmed Google Maps location.
+- **Closing section:** body now says "one-on-one coaching" instead of "one-on-one personal training"; heading, card, button and microcopy unchanged.
+- **Not changed:** design, images, section order, GHL modal, form URL and ID, embed tag, CTA wiring, sticky mobile button, `script.js`, GTM placeholders, `noindex`.
+- New file `CONTENT-NEEDED.md`.
 
-## Version 1 (from the latest Personal Training strength-and-longevity page)
-Copy and images only. Design, section order, ids, nav anchors, results-section styling, carousel, FAQ design, modal, `script.js`, GHL form and CTA wiring are unchanged.
+---
 
-- **Metadata:** title "Semi-Private Personal Training in Los Alamitos | Formula Fitness"; supplied description. `noindex` kept; no canonical added.
-- **Hero:** label "SEMI-PRIVATE COACHING • LOS ALAMITOS, CA"; headline "Your Plan. / Stronger Together."; supplied body; button and microcopy unchanged. Strip: Individual Training Plans, Small-Group Coaching, Los Alamitos, CA. New hero photo: genuine small-group slam-ball squat.
-- **Benefit cards:** "Strength for Today. Support for the Long Term."; Your Own Program, Coaching That Guides You, Shared Motivation.
-- **Results (`#results`):** heading, supporting text, disclaimer and consultation button kept. The three Personal Training client composites were **removed** (not confirmed for this service). They are replaced by three labelled "Asset placeholder" cards in the same grid. Replace each with a confirmed composite (`object-fit: contain`) when approved. The Christopher C. testimonial is not restored.
-- **First coaching section:** "Your Goals. Your Plan. Small-Group Support."; new body and points; badge YOUR OWN PROGRAM; knee-raise group photo.
-- **Second coaching section:** "Build Strength. Keep Showing Up."; new body and four points (Shared Accountability replaces Consistent Support); badge COACHING & SUPPORT; kettlebell-swing group photo.
-- **Three steps:** Send Your Enquiry, Explore the Format, Discuss Training Options; note unchanged.
-- **Team:** heading "MEET YOUR SEMI-PRIVATE COACHING TEAM". Names, portraits and titles unchanged. Header nav label "Your Trainers" became "Your Coaches" to match the footer link.
-- **FAQ:** five questions and answers as supplied (address answer keeps the map link).
-- **Closing:** "YOUR GOALS. SHARED MOTIVATION."; new body; consultation card unchanged; pull-up/kettlebell group photo.
-- **Footer:** new description; column "SEMI-PRIVATE TRAINING"; links Your Training, Your Individual Program, Your First Visit, Your Coaches, Your Progress, Book a Consultation (same targets). Phone, email, social links and address unchanged.
-- **Removed from this project:** Personal Training photos and result images, `COPY-SUGGESTIONS.md`, the Personal Training content brief.
-- **Not changed:** `script.js`, GTM placeholders, robots.txt, fonts, other projects.
+## Round 2: focused refinements (approved copy)
+- Hero headline "Build Strength. / For Life."; supporting sentence "One-on-one personal training in Los Alamitos to help you build strength, move with confidence and stay capable in everyday life." Eyebrow label and Book a Consultation button unchanged.
+- Benefits heading "Strength for Today. A Plan for the Long Term." The three cards (everyday strength, technique guidance, consistency) are unchanged.
+- Second coaching row heading "Build Strength. / Keep Moving Forward." on two lines; its paragraph, checklist and button unchanged.
+- Photos: "Your Goals. Your Plan. Your Coach." now uses the supervised kettlebell photo (3:2, replaces the machine/dumbbell-curl photo). The closing section now uses the coach-and-client tablet photo (was the kettlebell photo) so nothing repeats.
+- Spacing: section padding reduced (desktop 192px to 128px top+bottom, phone 112px to 80px, row sections 176px to 112px desktop and 96px to 64px phone; fluid in between). Hierarchy unchanged. Full-page height at 1440 px: 6,121 px to 5,515 px (about 10% shorter).
+- Not changed: testimonial and context, coach details, FAQ, address, GHL modal, all CTA wiring, `script.js`, GTM placeholders.
+
+---
+
+Baseline: the current Personal Training project (v2.1). New visual design; approved copy unchanged.
+
+## Design
+- Dark photographic hero with a gradient overlay behind the text, coaching photo beside it (stacked with an intentional crop on phones). Two-line headline replaces the staggered one.
+- Compact benefit strip, white sections, light-blue accents, three benefit cards, alternating photo/checklist rows, three-step consultation section, testimonial card, team carousel, FAQ accordion, closing consultation card, compact footer.
+- Mobile layout built separately: stacked content, stacked cards, sticky bottom "Book a Consultation" button with page padding, hidden while the modal is open.
+- New `i-check` icon symbol. `style.css` rewritten; the modal, carousel, team and FAQ rules are carried over unchanged.
+
+## Where the existing copy went (nothing rewritten)
+- Hero: headline, sentence, button, microcopy as before. Eyebrow = the old badges "One-on-One Coaching" and "Los Alamitos, CA". Strip = old stats ("1:1 Personal Attention", "Your Goals / Your Training Plan") plus "Los Alamitos, CA".
+- Three cards (heading "Personal Training That Fits You"): Strength for Everyday Life, Guidance on Every Rep, Support to Stay Consistent (strength, movement guidance, consistency).
+- Row 1 "Your Goals. Your Plan. Your Coach." + paragraph; checklist = the other three carousel cards (One-on-One Attention, A Plan for Your Goals, Progress You Can Follow).
+- Row 2 "Build Confidence With Every Session" + paragraph; checklist = diagram items Exercise Guidance, Progress Reviews, Ongoing Adjustments, Consistent Support.
+- Steps ("What Your First Visit Looks Like"): Your Consultation and Your Starting Point (old first-visit cards), Your Training Plan (old diagram item 2).
+- Testimonial, FAQ, closing heading/body, footer, address and links: unchanged text.
+- Closing card: heading "Book a Consultation" and the existing sentences "We'll contact you to arrange your consultation." and "Submitting the form does not confirm an appointment."
+- **Not carried over (layout reasons):** the six-benefit diagram's item 1 text ("Begin with a conversation about your experience, goals and current training needs.", covered by the Starting Point step), the hero "Private Studio" chip, the first-visit location chips and the hero avatar "+" control. Nav labels are unchanged but re-ordered to follow the page (Training, Coaching, Progress, First Visit, Trainers); "Your Progress" now links to the second coaching row (`#progress`).
+
+## Images
+Hero deadlift/kettlebell coaching photo; row 1 dumbbell-curl photo (4:5); row 2 guided-hinge photo; closing kettlebell photo. Removed from `public/` because unused: floor-movement, tablet, first-visit and avatar derivatives (masters kept).
+
+## Preserved
+Shared modal, form URL and ID, one embed tag, GTM placeholders, `script.js`, footer address, map link, phone, email, social links, `noindex`, `robots.txt`, Sora.
 
 ## 2026-12-05: Game Plan Call + Design 1 feedback
 - All 'Book a Consultation Call' / 'consultation call' wording is now 'Book Your Game Plan Call' / 'game plan call' (buttons, headings, FAQ, meta, structured-data FAQ, booking-confirmed page). Tracking event names, #book-consultation anchor id and the GHL calendar URL slug are unchanged on purpose.
 - New '?' help buttons beside the main booking buttons and the calendar heading; hover/focus (desktop) or tap (mobile) shows what a game plan call is. New 'What's a game plan call?' explainer above the calendar. FAQ answer rewritten to match.
 - FAQ and explainer wording follows Tony's notes; 'movement dysfunction' phrased as 'spot muscle imbalances' (needs sign-off).
-
-- 2026-12-05: Added "Here's What You Get" 9-card swipe section below the hero (copied from the Personal Training build; card 01 reworded for semi-private); hero made static "Semi-Private Elite Trainers".
+- Personal Training: hero is now fixed on 'Elite Certified Trainers' (no carousel, no pause button).
+- Here's What You Get: card 03 uses a clean posture illustration instead of the masked photo (AI-photo swap pending); card 04 uses the heavy barbell deadlift photo; card 06 back to the indoor incline-bench photo; card 01 now the kettlebell coaching photo; card 09 is the Satisfaction Guarantee or Your Money Back (guarantee also shown as a pill under the section heading).
+- Guarantee terms are not stated on the page; get Tony's exact terms/fine print before launch.

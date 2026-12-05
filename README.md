@@ -1,49 +1,71 @@
-# Formula Fitness: Semi-Private Personal Training, Strength & Longevity design (separate version)
+# Formula Fitness: Personal Training, PT Booking version (review build)
 
-**Latest (image pack, Round 18):** new AI hero (portrait/landscape), AI-enhanced Build Strength photo, three new blurred results (different people from the Personal Training page), Amber and CJ removed. The enhanced knee-raise photo is held back (accidental changes found). See CHANGELOG.md, LAUNCH-CHECKLIST.md and docs/IMAGE-SOURCE-MAP.md. The hero and photo list below predates this round where it mentions the slam-ball hero.
+Plain HTML, CSS and a little JavaScript. No build step. **Deploy only the `public/` folder.** Preview version: `noindex` is on. Nothing has been published, no DNS was changed, and no booking was submitted.
 
-Plain HTML, CSS and a little JavaScript. No build step. **Deploy only the `public/` folder** (when approved). Preview version: `noindex` is on. Nothing has been published, no DNS, GitHub or Google Ads change was made.
+This is the supplied *PT Booking Preview* applied to the current Personal Training source. The preview's hero slides, photos, copy, mobile header, review links, map and section order are kept. The current project's production GTM, favicons and GHL embed helper were carried over.
 
-This is a **new, separate project** made from the latest Personal Training strength-and-longevity page. The Personal Training project (`formula-fitness-personal-training-strength-longevity`) and the earlier Semi-Private project (`formula-fitness-semi-private`) were not modified.
+## What the page does
+- **Hero slideshow** (3 slides, no tab buttons) auto-advances every 5 s with a small Pause/Play control; it swaps headline text and photo together and stays still under reduced motion. Slides 1-2 use the preview's formulafitness.co photos (hotlinked, see Open items); slide 3 uses `images/trainer-tony.webp`.
+- **Mobile header (320-393 px):** logo, phone number, **Book now**, Menu all visible (a small `max-width:340px` block trims gaps so nothing overflows at 320 px). Above 540 px the button reads **Book a Consultation Call**.
+- **Results, "Real People. Real Results."** sits above the calendar and has **no CTA**. 24 before/after comparisons (`public/images/results/result-01..24.webp`), four visible at a time on desktop (fewer on narrower screens), Previous / Next / Play-Pause, a counter, and five-second autoplay. Autoplay is off when the visitor prefers reduced motion.
+- **Booking section** `#book-consultation`: the 15-minute GHL calendar iframe (`https://api.formulafitness.co/widget/bookings/formula-fitness-initial-consultation-15-call`, the URL from the preview, unchanged). Every booking CTA (header, hero, coaching, closing, mobile sticky bar, footer) is an anchor to it and reads **Book a Consultation Call**.
+- Ratings links, map iframe, team carousel and footer as in the preview. External links open in a new tab (`target="_blank" rel="noopener"`).
+- The old pricing-form modal and form ID are gone from the page. `script.js` still contains the modal code but it is inert (no dialog exists).
 
-## What changed (copy and images only)
-Design, section order, colors, Sora font, spacing, responsive behavior, results-section styling, coach carousel, FAQ accordion, modal and `script.js` are identical to the Personal Training version. Changed: the supplied Semi-Private copy (hero, benefit strip, three cards, both coaching sections, three steps, team heading, five FAQs, closing, footer, title and description), alt text, and the four photos. See `CHANGELOG.md`.
+## Faces
+All 24 comparisons were blurred inside the image files, both panels, with localized elliptical masks (`tools/blur-booking-results.py`; strong two-pass Gaussian blur, feathered edge). Bodies, backgrounds, framing and the BEFORE/AFTER labels are unchanged. Unblurred originals are **not** in this ZIP or `public/`; keep them private. Face boxes were found with OpenCV Haar cascades and checked by eye on contact sheets; a second reviewer should still look at every slide (48 faces plus one bystander).
 
-## Photos
-Four of the supplied genuine small-group coaching photos (1200 px square masters in `source-images/semi-masters/`, not deployed): slam-ball squat (hero), standing knee raise (first coaching section), kettlebell swing (second section), coach with two clients at a barbell (closing). WebP derivatives come from `tools/build-images.py` (no cropping, retouching or upscaling). Because the masters are square, each placement is framed by viewport in `style.css` ("Photo framing"):
-- **Hero:** under 1280 px the photo sits below the text as a rounded card (4:3 on phones, 16:10 on tablets); from 1280 px it sits beside the text with the text kept clear of the photo edge and a short fade, so the coach on the left and the client on the right are both visible.
-- **Kettlebell section:** 4:3 frame, top-aligned, so the foreground client's head, arms and kettlebell stay in frame at every width. Knee-raise section: 4:3, positioned to keep heads and feet in.
-- **Closing:** fills the right-hand area on desktop; above the text on mobile and tablet, positioned so heads are not cut.
-Alt texts describe only what is visible; no group size or "every rep" claim.
+## Tracking (GTM-K28JZ7N)
+Installed once: script first in `<head>` after `<meta charset>`, `<noscript>` iframe first in `<body>`. The preview had GTM disabled; this build restores the production snippets. No other tracking code exists in the project. `form_embed.js` (GHL helper, async) is loaded once before `script.js`.
 
-## Results section
-Three different individual BEFORE/AFTER composites from the supplied pack (`client-result-04/05/06.webp`, 1080x1080, shown whole with `object-fit: contain`; masters in `private folder (not in this project)`). They are **not** the three on the Personal Training page. They are presented as Formula Fitness community results: no names, timeframes, numbers or service attribution. Identity, permission and training-format checks are in `LAUNCH-CHECKLIST.md`. The Christopher C. testimonial is not restored.
+### GTM click triggers: what needs updating
+The previous pricing-form buttons were identified by `data-open-form`, an `href` to `https://api.formulafitness.co/widget/form/cCHvBgZHH4fkFVQY6907`, and the modal `dialog`. **None of those exist now.** Any GTM trigger (or Ads/GA event) that matches on `[data-open-form]`, that form URL, the dialog open, or the old "Enter Info to Get Prices" / "Book a Consultation" text will no longer fire. I cannot see the container, so I could not tell which triggers exist. Check the container for those selectors.
 
-## Form and CTAs (unchanged)
-Eight enquiry controls (header, hero, results, both coaching rows, closing card, mobile sticky button, footer link) open the same shared modal for GHL form `cCHvBgZHH4fkFVQY6907`; `form_embed.js` is loaded once; fallback link, loading state and timeout unchanged. Google Tag Manager container **GTM-K28JZ7N** is installed with Google's standard snippets: script first in `<head>` after `<meta charset>`, `<noscript>` iframe first element after `<body>`, one loader, no placeholders. No other tracking, consent or attribution code exists in this project (nothing to preserve or duplicate), and no GA4/Ads tag or conversion was added. The consultation buttons and modal push nothing to the dataLayer, so button clicks and modal opens are not counted as leads. **Nothing here tests conversion tracking:** no form was submitted, so GHL delivery, the thank-you redirect, Ads conversion and UTM attribution are unverified.
+New hooks on the six booking buttons:
 
-## Favicon
-Built from the existing logo mark by `tools/build-favicons.py` (white mark on a black tile; the wordmark is omitted as unreadable at small sizes): `favicon.ico` (16/32/48), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180, opaque), plus unlinked `icon-192.png`, `icon-512.png`. Linked with `?v=20261031`; change it whenever the icons change. The source logo is 70x81 px, so the mark was smoothed and re-sharpened; a vector logo would be crisper. No default platform favicon is referenced.
+| Button | `data-booking-cta` |
+|---|---|
+| Header | `header` |
+| Hero | `hero` |
+| Coaching section | `coaching` |
+| Closing card | `closing` |
+| Mobile sticky bar | `sticky` |
+| Footer | `footer` |
+
+Suggested trigger: Click - All Elements / Just Links, condition *Click Element matches CSS selector* `a[data-booking-cta]` (or `a[href="#book-consultation"]`), and use *Click Element* attribute `data-booking-cta` as the label. No dataLayer events were added.
+
+**Booking clicks are not booking events.** These clicks only scroll to the calendar. A successful booking can only be recorded from GHL (confirmation redirect to a thank-you URL, or a postMessage from the calendar widget). Neither is configured or tested here. Keep any Ads "conversion" off the click trigger.
+
+## Layout
+```
+public/        deployable site: index.html, style.css, script.js, robots.txt, favicons, images/, fonts/
+tools/         blur-booking-results.py (results blur), older helper scripts
+docs/          earlier briefs and baseline notes (not deployed)
+screenshots/   desktop and mobile screenshots of this build (booking-*.png)
+README.md  CHANGELOG.md  LAUNCH-CHECKLIST.md
+```
+`source-images/` holds earlier photo masters (not deployed).
 
 ## Preview locally
-`python3 -m http.server -d public 8000`, then http://localhost:8000 (not `file://`).
+`python3 -m http.server -d public 8000`, then http://localhost:8000 (not `file://`). The calendar, hero photos 1-2 and the map need internet access.
 
 ## Testing record
-Headless Chromium (Playwright), local server, widths 375, 390, 768, 1024, 1440. The real GHL form was replaced by a stand-in (the host is not reachable from my workspace). **No enquiry was submitted.**
+Headless Chromium (Playwright), local server, widths 320, 360, 375, 390, 393, 768, 1024, 1440. GTM, the GHL calendar and `form_embed.js`, the formulafitness.co hero photos and the map were **replaced by stand-ins** (the sandbox cannot reach those hosts). **No booking was submitted.**
 
-### Performed: 478 automated checks passed (about 96 per width)
-- All eight enquiry controls open the shared modal from the keyboard; Escape closes it; the form is requested once; one embed tag, one iframe, one form ID.
-- Exact text for hero, strip, benefit cards, both coaching sections, steps, team heading, five FAQs, closing, footer, title and description.
-- Photos: four distinct, loaded, `object-fit: cover`, alt text everywhere; hero stacked below 1280 px and clear of the text at 1280+; kettlebell and knee-raise frames 4:3 with explicit positions; closing photo loads eagerly, fills the right-hand area on desktop and sits above the text on mobile/tablet. Every crop was also reviewed by eye at 375, 390, 768, 1024 and 1440 px.
-- Results: exact heading, introduction, disclaimer and button; three different composites (none from the Personal Training page), loaded at 1080x1080, `object-fit: contain`, rendered square (no stretch or crop); no names, numbers, timeframes or service attribution in text or alt text; three columns from 900 px, stacked below; section height bounded.
-- Mobile sticky button, tap targets, nav/footer anchors, FAQ keyboard use, ten-coach carousel, contrast (body text 4.5:1, large text 3:1), no horizontal overflow, no console errors.
-- Scans found no one-on-one wording, free/discount/guarantee/pain-free/scarcity, price, duration, group-size, lifespan or old-address terms. `script.js` is byte-identical to the Personal Training version; `noindex` present; no canonical tag.
+### Performed: 209 automated checks passed
+- Header: phone, Book now and Menu visible and not overflowing at 320-393 px; full label above 540 px.
+- Menu opens and closes; nav anchors resolve.
+- Hero: three slides switch text and image via the buttons.
+- Results: heading above the calendar, no CTA inside the results section, 24 cards, four visible on desktop, Previous/Next/Play-Pause behave, counter updates, five-second autoplay advances, autoplay does not run under reduced motion.
+- All 24 result images load at 1080x1080; no broken images on the page.
+- Booking CTAs: six anchors, all go to `#book-consultation`, correct label per width, landing position is at the section top under the sticky header.
+- Calendar iframe element present with the preview URL and expected heights.
+- External links carry `target="_blank"` and `rel="noopener"`; GTM id appears once (script + noscript), `form_embed.js` once.
+- No horizontal overflow; no console errors from the site's own code.
 
-### Not tested / unverified
-- The real GHL form (fields, validation, submission, redirect, Ads conversion, UTM, framing on the final domain).
-- Safari/iOS, Firefox, real phones and on-screen keyboard, screen readers, real touch swiping, performance scoring.
-- Whether current coaches deliver semi-private sessions (titles are carried over unchanged).
-- Identity, permission and training format of the three people in the results composites (not verifiable from the files).
-
-
-> **Round 10 note:** the "Form and CTAs" notes above describe the earlier pricing-form modal, which has been removed. Booking CTAs now go to the embedded calendar (see CHANGELOG.md Round 10).
+### Not tested
+- **Calendar rendering on the real GHL host**, availability, booking, confirmation, and whether GHL allows framing on the final domain.
+- The hotlinked formulafitness.co hero photos and the real map.
+- Live GTM load (`gtm.js` 200, once), tags firing, and attribution forwarding by `form_embed.js`.
+- Any successful-booking event or Ads conversion.
+- Safari/iOS, Firefox, real phones, screen readers.
