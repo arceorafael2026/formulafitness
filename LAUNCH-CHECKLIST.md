@@ -21,3 +21,9 @@ Nothing has been published. DNS, GitHub and Google Ads were not touched. No book
 
 ## At go-live
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">`; add a canonical URL; re-run the checks on the live URL.
+
+## Formula Method section (below hero, 9 cards)
+- Card 02 uses the InBody scanner and sample report image.
+- Card 09 does not state a guarantee; add Tony's exact terms before changing it.
+- Confirm with Tony: movement/posture review, nutrition guidance and intensity coaching apply to every client. Live heart-rate tracking left out until confirmed.
+- Confirm permission for client photos (cards 03 and 07). Card 07 faces are blurred.
