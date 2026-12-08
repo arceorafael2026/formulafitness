@@ -1,5 +1,9 @@
 # Changelog
 
+## Team section: six coaches in a 3 x 2 grid
+- Meet the Team now shows six coaches at once on desktop (3 across, 3 top and 3 bottom; 2 across on tablets) in this order: Tony, Christy, Dwayne, Chris, Jason, Michael. J.P. and Mikaela fit on page 2 of the slider (Previous / Next with a 1 / 2 counter). Phones keep the swipe carousel, now in the new order with all eight.
+- All images use `loading="eager"` (matches the change made on the live Personal Training page).
+
 ## Round 10: hero auto-advance
 - Removed the three labelled slide buttons (Personal Training / Certified Trainers / Meet Tony) on all widths. The hero now starts on Personal Training and advances every 5 s: Personal Training -> Certified Trainers -> Meet Tony -> repeat. Headline, copy and photo switch together; copy, booking button and ratings are unchanged.
 - Added a small Pause/Play button (44 px target, aria-label and aria-pressed, live region polite only when paused). Autoplay also holds while the hero is hovered or has keyboard focus, and the tab is hidden. With `prefers-reduced-motion` the hero stays on slide 1 and shows Play.
@@ -87,3 +91,11 @@ Hero deadlift/kettlebell coaching photo; row 1 dumbbell-curl photo (4:5); row 2 
 
 ## Preserved
 Shared modal, form URL and ID, one embed tag, GTM placeholders, `script.js`, footer address, map link, phone, email, social links, `noindex`, `robots.txt`, Sora.
+
+## 2026-12-05: Game Plan Call + Design 1 feedback
+- All 'Book a Consultation Call' / 'consultation call' wording is now 'Book Your Game Plan Call' / 'game plan call' (buttons, headings, FAQ, meta, structured-data FAQ, booking-confirmed page). Tracking event names, #book-consultation anchor id and the GHL calendar URL slug are unchanged on purpose.
+- New '?' help buttons beside the main booking buttons and the calendar heading; hover/focus (desktop) or tap (mobile) shows what a game plan call is. New 'What's a game plan call?' explainer above the calendar. FAQ answer rewritten to match.
+- FAQ and explainer wording follows Tony's notes; 'movement dysfunction' phrased as 'spot muscle imbalances' (needs sign-off).
+- Personal Training: hero is now fixed on 'Elite Certified Trainers' (no carousel, no pause button).
+- Here's What You Get: card 03 uses a clean posture illustration instead of the masked photo (AI-photo swap pending); card 04 uses the heavy barbell deadlift photo; card 06 back to the indoor incline-bench photo; card 01 now the kettlebell coaching photo; card 09 is the Satisfaction Guarantee or Your Money Back (guarantee also shown as a pill under the section heading).
+- Guarantee terms are not stated on the page; get Tony's exact terms/fine print before launch.
