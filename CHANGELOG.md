@@ -82,3 +82,5 @@ Copy and images only. Design, section order, ids, nav anchors, results-section s
 - FAQ and explainer wording follows Tony's notes; 'movement dysfunction' phrased as 'spot muscle imbalances' (needs sign-off).
 
 - 2026-12-05: Added "Here's What You Get" 9-card swipe section below the hero (copied from the Personal Training build; card 01 reworded for semi-private); hero made static "Semi-Private Elite Trainers".
+- 2026-12-10: Removed the 'Satisfaction Guarantee or Your Money Back' badge and card 09 line (page used for ads); card 09 now has two neutral bullets.
+- 2026-12-10: Footer: added Terms of Service and Refund Policy links (formulafitness.co).
