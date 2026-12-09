@@ -1,0 +1,1 @@
+- 2026-12-10: Removed the 'Satisfaction Guarantee or Your Money Back' badge and card 09 line (page used for ads); card 09 now has two neutral bullets.
