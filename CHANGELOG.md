@@ -99,3 +99,6 @@ Shared modal, form URL and ID, one embed tag, GTM placeholders, `script.js`, foo
 - Personal Training: hero is now fixed on 'Elite Certified Trainers' (no carousel, no pause button).
 - Here's What You Get: card 03 uses a clean posture illustration instead of the masked photo (AI-photo swap pending); card 04 uses the heavy barbell deadlift photo; card 06 back to the indoor incline-bench photo; card 01 now the kettlebell coaching photo; card 09 is the Satisfaction Guarantee or Your Money Back (guarantee also shown as a pill under the section heading).
 - Guarantee terms are not stated on the page; get Tony's exact terms/fine print before launch.
+- 2026-12-10: Removed the 'Satisfaction Guarantee or Your Money Back' badge and card 09 line (page used for ads); card 09 now has two neutral bullets.
+- 2026-12-10: Footer: added Terms of Service and Refund Policy links (formulafitness.co).
+- 2026-12-10: LIVE build from the method build: indexable, self-canonical https://personal-training.formulafitness.co/, og/twitter tags restored.
