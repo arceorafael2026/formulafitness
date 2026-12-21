@@ -102,3 +102,5 @@ Shared modal, form URL and ID, one embed tag, GTM placeholders, `script.js`, foo
 - 2026-12-10: Removed the 'Satisfaction Guarantee or Your Money Back' badge and card 09 line (page used for ads); card 09 now has two neutral bullets.
 - 2026-12-10: Footer: added Terms of Service and Refund Policy links (formulafitness.co).
 - 2026-12-10: LIVE build from the method build: indexable, self-canonical https://personal-training.formulafitness.co/, og/twitter tags restored.
+- 2026-12-22: Phone set to (714) 380-2562 (tel:+17143802562) to match the GHL number pool; removed the visible 'Review counts shown as supplied for design review' note.
+- 2026-12-22: Added the GHL number-pool script (number_pool.js + user_session.js) in the head, same as the other pages.
