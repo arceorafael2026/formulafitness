@@ -149,3 +149,18 @@
  window.addEventListener('mouseup',function(){if(down){down=false;t.style.scrollSnapType=''}});
  window.addEventListener('mousemove',function(e){if(down&&window.innerWidth<1024){t.scrollLeft=sl-(e.pageX-sx)}});
 })();
+
+/* end-of-year promo: buy-click event (not a conversion) and auto-hide after Dec 31, 2026 */
+(function(){
+ try{
+  if(new Date()>=new Date('2027-01-01T00:00:00-08:00')){
+   var s=document.getElementById('year-end-offer');if(s)s.hidden=true;
+   var h=document.querySelector('.hero-promo');if(h)h.hidden=true;return;
+  }
+  document.addEventListener('click',function(e){
+   var a=e.target.closest&&e.target.closest('[data-promo-buy]');if(!a)return;
+   window.dataLayer=window.dataLayer||[];
+   window.dataLayer.push({event:'promo_buy_click',promo_package:a.getAttribute('data-promo-buy')});
+  });
+ }catch(err){}
+})();
