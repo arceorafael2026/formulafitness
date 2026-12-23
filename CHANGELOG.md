@@ -84,3 +84,4 @@ Copy and images only. Design, section order, ids, nav anchors, results-section s
 - 2026-12-05: Added "Here's What You Get" 9-card swipe section below the hero (copied from the Personal Training build; card 01 reworded for semi-private); hero made static "Semi-Private Elite Trainers".
 - 2026-12-10: Removed the 'Satisfaction Guarantee or Your Money Back' badge and card 09 line (page used for ads); card 09 now has two neutral bullets.
 - 2026-12-10: Footer: added Terms of Service and Refund Policy links (formulafitness.co).
+- 2026-12-23: Added End-of-Year Offer section (3-month $2,160 +3 free; 6-month $3,960 +6 free, Mindbody buy links, offer terms) below the hero, hero text link, promo_buy_click dataLayer event, auto-hide after Dec 31 2026 (PT time). Game Plan call button kept.
