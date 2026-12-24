@@ -85,3 +85,4 @@ Copy and images only. Design, section order, ids, nav anchors, results-section s
 - 2026-12-10: Removed the 'Satisfaction Guarantee or Your Money Back' badge and card 09 line (page used for ads); card 09 now has two neutral bullets.
 - 2026-12-10: Footer: added Terms of Service and Refund Policy links (formulafitness.co).
 - 2026-12-23: Added End-of-Year Offer section (3-month $2,160 +3 free; 6-month $3,960 +6 free, Mindbody buy links, offer terms) below the hero, hero text link, promo_buy_click dataLayer event, auto-hide after Dec 31 2026 (PT time). Game Plan call button kept.
+- 2026-12-24: Removed the blue hero 'Book Your Game Plan Call' button (with ? help button) and the 'Choose a time...' note under it; hero keeps the end-of-year offer link. Header and sticky-bar CTAs unchanged.
